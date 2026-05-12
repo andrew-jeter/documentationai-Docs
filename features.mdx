@@ -1,0 +1,158 @@
+---
+title: Core Features of C3 Access
+description: Learn how to leverage the platform's tools for streamlined workflows, automated dashboards, and task management.
+---
+
+## Overview
+
+C3 Access provides intuitive tools built for simplicity and designed for compliance. You streamline clean room workflows with digitized data entry, automated dashboards, team task tracking, and USP-compliant tools. These features help professionals manage certifications efficiently while keeping all data organized in one place.
+
+<Callout kind="info">
+  Start with the quickstart guide to set up your account and access these features immediately.
+</Callout>
+
+## Key Features
+
+Explore the core capabilities that save you hours each week.
+
+<Columns cols={2}>
+  <Card title="Intuitive Data Entry" icon="edit-3" href="/guides/data-entry">
+    Use forms and dashboards for efficient clean room management.
+  </Card>
+  <Card title="Automated Dashboards" icon="bar-chart-3" href="/guides/dashboards">
+    Generate client-ready analytics with real-time updates.
+  </Card>
+  <Card title="Task Tracking" icon="check-square" href="/guides/tasks">
+    Assign and monitor team tasks across projects.
+  </Card>
+  <Card title="Compliance Tools" icon="shield" href="/guides/compliance">
+    Ensure USP standards with automated checklists.
+  </Card>
+</Columns>
+
+## Intuitive Data Entry and Clean Room Management
+
+Digitize your technician workflows to reduce errors and speed up processes.
+
+<Steps>
+  <Step title="Access Forms" icon="edit">
+    Navigate to the Clean Room dashboard and select a new entry form.
+  </Step>
+  <Step title="Enter Data" icon="input">
+    Fill intuitive fields for measurements, notes, and attachments like PDFs.
+  </Step>
+  <Step title="Review and Submit" icon="check-circle">
+    Preview data, add team approvals, and submit for automated processing.
+  </Step>
+</Steps>
+
+```mermaid
+graph TD
+    A[Start Entry] --> B[Fill Form]
+    B --> C[Attach Files]
+    C --> D[Review]
+    D --> E[Submit]
+    E --> F[Dashboard Update]
+```
+
+## Automated Client Dashboards and Analytics
+
+Generate shareable dashboards that update automatically as data flows in.
+
+<Tabs>
+  <Tab title="Client View" icon="eye">
+    Clients access read-only dashboards with charts and export options.
+
+    <Image
+      src="https://framerusercontent.com/images/vPk9V7aNbMa33kwgnEd8kICKJGs.jpeg"
+      alt="Client dashboard view"
+      width="800"
+      height="400"
+    />
+  </Tab>
+  <Tab title="Admin View" icon="settings">
+    Admins configure widgets, set thresholds, and schedule reports.
+
+    ```javascript
+    // Fetch dashboard data via API
+    const response = await fetch('https://api.example.com/v1/dashboards/{dashboardId}', {
+      headers: {
+        'Authorization': `Bearer ${YOUR_API_KEY}`
+      }
+    });
+    const data = await response.json();
+    ```
+  </Tab>
+</Tabs>
+
+## Task Tracking for Teams
+
+Keep your team aligned with assignable tasks and progress tracking.
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  // Create a new task
+  await fetch('https://api.example.com/v1/tasks', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${YOUR_TOKEN}` },
+    body: JSON.stringify({
+      title: 'Clean Room Inspection',
+      assigneeId: 'team-member-123',
+      dueDate: '2024-12-31'
+    })
+  });
+  ```
+  ```python
+  import requests
+
+  response = requests.post(
+      'https://api.example.com/v1/tasks',
+      json={
+          'title': 'Clean Room Inspection',
+          'assigneeId': 'team-member-123',
+          'dueDate': '2024-12-31'
+      },
+      headers={'Authorization': f'Bearer {YOUR_TOKEN}'}
+  )
+  ```
+</CodeGroup>
+
+## Compliance Tools for USP Standards
+
+Maintain compliance effortlessly with built-in checklists and audit trails.
+
+<Callout kind="tip">
+  Always enable audit logging for regulatory reviews.
+</Callout>
+
+<Expandable title="Advanced Compliance Setup" default-open="false">
+  Configure custom USP checklists:
+
+  <ParamField path="checklistId" param-type="string" required="true">
+    Unique ID for the compliance checklist.
+  </ParamField>
+
+  <ParamField header="X-USP-Version" param-type="string" required="false">
+    Specify USP standard version, e.g., `797`.
+  </ParamField>
+
+  Use the API to validate:
+
+  ```bash
+  curl -X POST https://api.example.com/v1/compliance/validate \
+    -H "Authorization: Bearer YOUR_TOKEN" \
+    -H "X-USP-Version: 797" \
+    -d '{"checklistId": "usp-797-cleanroom"}'
+  ```
+</Expandable>
+
+## Next Steps
+
+<Columns cols={2}>
+  <Card title="Quickstart" icon="book-open" href="/quickstart" horizontal>
+    Set up your first clean room project.
+  </Card>
+  <Card title="Authentication" icon="lock" href="/authentication" horizontal>
+    Secure your team access.
+  </Card>
+</Columns>

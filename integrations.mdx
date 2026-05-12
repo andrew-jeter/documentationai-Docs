@@ -1,0 +1,222 @@
+---
+title: Integrations and Customizations
+description: Connect C3 Access with third-party tools and configure webhooks to enhance your compliance and data management processes.
+---
+
+## Overview
+
+C3 Access supports seamless integrations with popular third-party tools, webhooks for real-time notifications, dashboard customizations, and data exports. These features help you streamline compliance workflows, automate data entry, and deliver client-ready reports.
+
+<Columns cols={2}>
+  <Card title="Webhooks" icon="zap" href="#webhooks">
+    Receive instant updates on certification events.
+  </Card>
+  <Card title="Zapier" icon="zap" href="#zapier">
+    Connect to 5000+ apps without coding.
+  </Card>
+  <Card title="Google Workspace" icon="file-text" href="#google">
+    Sync data with Sheets and Drive.
+  </Card>
+  <Card title="Custom API" icon="code" href="#api">
+    Build tailored integrations.
+  </Card>
+</Columns>
+
+## Setting Up Third-Party Connections
+
+Start by navigating to your C3 Access dashboard. Go to <kbd>Settings</kbd> > <kbd>Integrations</kbd> to manage connections.
+
+<Tabs>
+  <Tab title="Zapier" icon="zap">
+    Create a Zapier account and search for C3 Access.
+
+    <Steps>
+      <Step title="Authenticate" icon="key">
+        Generate an API key from your C3 Access settings.
+      </Step>
+      <Step title="Configure Trigger">
+        Select "New Certification" as the trigger event.
+      </Step>
+      <Step title="Add Action">
+        Choose your target app, like Slack or Google Sheets.
+      </Step>
+    </Steps>
+
+    <Callout kind="tip">
+      Test your Zap with sample data to ensure compliance fields sync correctly.
+    </Callout>
+  </Tab>
+  <Tab title="Google Workspace" icon="file-text">
+    <Steps>
+      <Step title="Enable OAuth" icon="shield">
+        Authorize C3 Access in Google Cloud Console.
+      </Step>
+      <Step title="Map Fields">
+        Link clean room data to Sheets columns.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## Configuring Webhooks
+
+Webhooks enable real-time updates for events like new data entries or certification completions. Configure them in <kbd>Settings</kbd> > <kbd>Webhooks</kbd>.
+
+### Webhook Setup Steps
+
+<Steps>
+  <Step title="Create Webhook" icon="plus">
+    Enter your endpoint URL, e.g., `https://your-webhook-url.com/webhook`.
+  </Step>
+  <Step title="Select Events">
+    Choose triggers like `certification.created` or `data.updated`.
+  </Step>
+  <Step title="Verify Secret">
+    Add a signing secret for payload validation.
+  </Step>
+</Steps>
+
+<ParamField header="X-C3-Signature" param-type="string" required="true">
+  HMAC SHA-256 signature of the payload.
+</ParamField>
+
+<ParamField body="event" param-type="string" required="true">
+  Event type, e.g., `certification.created`.
+</ParamField>
+
+### Example Payload
+
+<CodeGroup tabs="JavaScript,Python">
+  ````javascript
+  const express = require('express');
+  const crypto = require('crypto');
+  const app = express();
+
+  app.use(express.raw({ type: 'application/json' }));
+
+  app.post('/webhook', (req, res) => {
+    const signature = req.headers['x-c3-signature'];
+    const secret = 'YOUR_WEBHOOK_SECRET';
+    const computed = crypto
+      .createHmac('sha256', secret)
+      .update(req.body)
+      .digest('hex');
+
+    if (signature === `sha256=${computed}`) {
+      const payload = JSON.parse(req.body.toString());
+      console.log('Event:', payload.event);
+      console.log('Data:', payload.data);
+      res.status(200).send('OK');
+    } else {
+      res.status(401).send('Unauthorized');
+    }
+  });
+
+  app.listen(3000);
+  ````
+
+  ````python
+  from flask import Flask, request, abort
+  import hmac
+  import hashlib
+  import json
+
+  app = Flask(__name__)
+  SECRET = 'YOUR_WEBHOOK_SECRET'
+
+  @app.route('/webhook', methods=['POST'])
+  def webhook():
+      signature = request.headers.get('X-C3-Signature')
+      if not signature:
+          abort(401)
+
+      expected = hmac.new(
+          SECRET.encode(),
+          request.data,
+          hashlib.sha256
+      ).hexdigest()
+
+      if not hmac.compare_digest(signature[7:], expected):
+          abort(401)
+
+      payload = request.json
+      print('Event:', payload['event'])
+      print('Data:', payload['data'])
+      return 'OK', 200
+
+  if __name__ == '__main__':
+      app.run(port=3000)
+  ````
+</CodeGroup>
+
+```mermaid
+sequenceDiagram
+    participant C3 as C3 Access
+    participant W as Your Webhook
+    C3->>W: POST /webhook<br/>Payload + Signature
+    W->>W: Verify Signature
+    alt Valid
+        W->>C3: 200 OK
+    else Invalid
+        W->>C3: 401 Unauthorized
+    end
+```
+
+## Customizing Dashboards
+
+Tailor dashboards for clients by adding widgets for clean room metrics or PDF previews.
+
+<Expandable title="Advanced Customization" default-open="false">
+  Use the dashboard builder to drag-and-drop components. Embed custom JavaScript for interactive charts.
+
+  ```javascript
+  // Example widget config
+  const widget = {
+    type: 'chart',
+    dataSource: '/api/metrics',
+    options: { chartType: 'bar' }
+  };
+  ```
+</Expandable>
+
+## Exporting Data
+
+Export compliance data to CSV, PDF, or via API for external systems.
+
+<CodeGroup tabs="cURL,JavaScript">
+  ````bash
+  curl -H "Authorization: Bearer YOUR_API_KEY" \
+       https://api.example.com/v1/exports/certifications.csv
+  ````
+
+  ````javascript
+  const response = await fetch('https://api.example.com/v1/exports/certifications.csv', {
+    headers: {
+      'Authorization': 'Bearer YOUR_API_KEY'
+    }
+  });
+  const csv = await response.text();
+  console.log(csv);
+  ````
+</CodeGroup>
+
+<Response tabs="200">
+```csv
+id,title,status,created_at
+1,Clean Room Cert,completed,2024-01-15T10:00:00Z
+2,Incubator Check,pending,2024-01-16T14:30:00Z
+```
+</Response>
+
+<Callout kind="success">
+  Exports respect your data retention policies for compliance.
+</Callout>
+
+<Columns cols={2}>
+  <Card title="API Reference" icon="code" href="/api-reference">
+    Full endpoint documentation.
+  </Card>
+  <Card title="Support" icon="help-circle" href="/support">
+    Get help with custom integrations.
+  </Card>
+</Columns>

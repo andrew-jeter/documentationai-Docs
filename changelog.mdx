@@ -1,0 +1,132 @@
+---
+title: Changelog
+description: Track the latest updates, improvements, and new features released for C3 Access.
+---
+
+## Recent Updates
+
+Stay informed about the latest releases for C3 Access. Each version brings enhancements to streamline clean room workflows, improve compliance features, and boost efficiency.
+
+<Callout kind="info">
+  Bookmark this page and check back regularly. Subscribe to our newsletter for release notifications.
+</Callout>
+
+| Version | Date       | Key Changes                  |
+|---------|------------|------------------------------|
+| v1.2.0 | 2024-10-15 | Enhanced dashboards, PDF export |
+| v1.1.0 | 2024-09-20 | Compliance form improvements |
+| v1.0.0 | 2024-08-10 | Initial release with core features |
+
+## v1.2.0 - Enhanced Dashboards and Exports
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added customizable dashboards for clean room monitoring with real-time data visualization.
+- Introduced PDF export for certification reports, including batch processing for multiple entries.
+- New compliance checklist templates for ISO standards integration.
+
+## Improvements
+
+- Optimized data entry forms for 30% faster input on mobile devices.
+- Enhanced search functionality across PDFs and data entries.
+
+## Bug Fixes
+
+- Fixed sync issues with external clean room sensors.
+- Resolved dashboard refresh errors during high-load periods.
+
+</Update>
+
+## v1.1.0 - Form and Workflow Upgrades
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Digitized workflow automation for technician sign-offs and approvals.
+- Integrated file organization with automatic tagging for audit trails.
+
+## Improvements
+
+- Upgraded intuitive forms with drag-and-drop for attachments.
+- Better integration with existing clean room management systems.
+
+## Bug Fixes
+
+- Corrected validation errors in compliance data entry fields.
+- Fixed PDF viewer rendering issues on certain browsers.
+
+</Update>
+
+## v1.0.0 - Initial Release
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Core clean room technician workflow digitization with forms and dashboards.
+- Centralized storage for PDFs and data entries.
+- Basic compliance reporting tools.
+
+## Breaking Changes
+
+- Initial schema update requires data migration for existing users.
+
+</Update>
+
+## Upgrade Instructions
+
+Follow these steps to update C3 Access to the latest version.
+
+<Steps>
+  <Step title="Backup Data" icon="database">
+
+    Export your current data and PDFs.
+
+    ```
+    # Use the built-in export tool
+    Go to Settings > Data Export > Download All
+    ```
+
+  </Step>
+  <Step title="Download Update" icon="download">
+
+    Get the latest release from your dashboard.
+
+  </Step>
+  <Step title="Run Migration" icon="settings">
+
+    ```
+    c3access migrate --version=1.2.0
+    ```
+
+  </Step>
+  <Step title="Restart Service" icon="refresh-cw">
+
+    Restart the application and verify compliance checks.
+
+  </Step>
+</Steps>
+
+## Upcoming Changes
+
+<Expandable title="Preview of v1.3.0 Features" default-open="false">
+
+In the next release, expect AI-assisted compliance checks and advanced analytics for incubation savings. Real-time collaboration for team workflows will also debut.
+
+<Columns cols={2}>
+  <Card title="AI Compliance" icon="brain" href="#">
+    Automated audits for clean room standards.
+  </Card>
+  <Card title="Team Sync" icon="users" href="#">
+    Multi-user editing with version history.
+  </Card>
+</Columns>
+
+</Expandable>
+
+<Callout kind="tip">
+  Found a bug or have feedback? Submit an issue via the feedback form in your dashboard.
+</Callout>
